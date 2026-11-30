@@ -311,8 +311,6 @@ bool FsProvider::Discover(std::vector<SourcePtr>& out, std::string&) {
     out.push_back(std::make_shared<FsSource>("Extended storage", "/mnt/ext0"));
   if (IsDirectory("/mnt/disc") && HasEntries("/mnt/disc"))
       out.push_back(std::make_shared<FsSource>("Blu-ray disc", "/mnt/disc"));
-  out.push_back(std::make_shared<FsSource>("Diagnóstico /mnt", "/mnt"));
-out.push_back(std::make_shared<FsSource>("Diagnóstico Blu-ray", "/mnt/disc"));
   if (IsDirectory("/data"))
     out.push_back(std::make_shared<FsSource>("Internal storage", "/data"));
 #else
