@@ -14,6 +14,7 @@
 #include "RmlUi/RmlUi_Backend.h"
 #include "app.h"
 #include "plugin_cli.h"
+#include "platform/ps4_sandbox.h"
 
 #define SCREEN_WIDTH  1920
 #define SCREEN_HEIGHT 1080
@@ -51,7 +52,7 @@ extern "C" int SDL_main(int argc, char* argv[]) {
     if (!std::strcmp(argv[i], "--plugin"))
       return PluginCli(argc, argv);
 
-  App::Options options;
+  // Keep the process outside the sandbox only when GoldHEN confirms its SDK\n  // is available. The guard restores the original state on normal exit.\n  platform::Ps4SandboxGuard sandbox_guard;\n\n  App::Options options;
 
 #if defined(__SCE__)
   options.assets_dir = "/app0/assets";
