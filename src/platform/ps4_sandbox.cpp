@@ -17,6 +17,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/types.h>
 #include <unistd.h>
@@ -215,6 +216,10 @@ Ps4SandboxGuard::Ps4SandboxGuard() {
     if (!DropRoot() || sceKernelIsInSandbox() != 0) {
         fprintf(stderr, "JTPlay: could not safely leave sandbox; restoring original state\n");
         RestoreGoldHENState();
+        if (g_lifted) {
+            fprintf(stderr, "JTPlay: unable to restore process sandbox; exiting safely\n");
+            ::exit(1);
+        }
         return;
     }
 
