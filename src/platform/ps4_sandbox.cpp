@@ -23,7 +23,7 @@
 #include <unistd.h>
 #include <vector>
 
-#include <orbis/libkernel.h>
+extern "C" int sceKernelIsInSandbox(void);
 
 extern "C" int* __error(void);
 extern "C" int orbis_syscall(int num, ...);
