@@ -15,6 +15,7 @@
 #include <errno.h>
 #include <grp.h>
 #include <stdint.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <string.h>
 #include <sys/types.h>
@@ -83,7 +84,7 @@ class IgnoreSigSys {
 public:
     IgnoreSigSys() {
         FreeBsdSigaction ignore{};
-        ignore.handler = reinterpret_cast<void (*)(int)>(1); // SIG_IGN
+        ignore.handler = reinterpret_cast<void (*)(int)>(static_cast<uintptr_t>(1)); // SIG_IGN
         saved_ = fbsd_sigaction(kSigSys, &ignore, &old_) == 0;
     }
     ~IgnoreSigSys() {
@@ -144,8 +145,9 @@ void RestoreGoldHENState() {
         IgnoreSigSys guard;
         rc = SdkUnjailbreak(&g_backup);
     }
-    g_lifted = false;
-    if (rc != 0)
+    if (rc == 0)
+        g_lifted = false;
+    else
         fprintf(stderr, "JTPlay: GoldHEN sandbox restore returned %d\n", rc);
 }
 

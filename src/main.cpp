@@ -52,7 +52,11 @@ extern "C" int SDL_main(int argc, char* argv[]) {
     if (!std::strcmp(argv[i], "--plugin"))
       return PluginCli(argc, argv);
 
-  // Keep the process outside the sandbox only when GoldHEN confirms its SDK\n  // is available. The guard restores the original state on normal exit.\n  platform::Ps4SandboxGuard sandbox_guard;\n\n  App::Options options;
+  // Keep the process outside the sandbox only when GoldHEN confirms its SDK
+  // is available. The guard restores the original state on normal exit.
+  platform::Ps4SandboxGuard sandbox_guard;
+
+  App::Options options;
 
 #if defined(__SCE__)
   options.assets_dir = "/app0/assets";
