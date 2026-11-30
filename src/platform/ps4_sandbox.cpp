@@ -189,7 +189,7 @@ Ps4SandboxGuard::Ps4SandboxGuard() {
         version = SdkVersion();
         kernel_error = *__error();
     }
-    if (version == 0 || version == 0xFFFFFFFFu) {
+    if (version < 0x00000100u) {
         fprintf(stderr, "JTPlay: GoldHEN SDK unavailable (error %d); keeping sandbox\n",
                 kernel_error);
         return;
