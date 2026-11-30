@@ -319,7 +319,7 @@ bool FsProvider::Discover(std::vector<SourcePtr>& out, std::string&) {
       out.push_back(std::make_shared<FsSource>("Home folder", home));
   }
 #endif
-  out.push_back(std::make_shared<FsSource>("Entire filesystem", "/"));
+#if !defined(__ORBIS__)\n  out.push_back(std::make_shared<FsSource>("Entire filesystem", "/"));\n#endif
   return true;
 }
 
