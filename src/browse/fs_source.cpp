@@ -309,6 +309,11 @@ bool FsProvider::Discover(std::vector<SourcePtr>& out, std::string&) {
   }
   if (IsDirectory("/mnt/ext0") && HasEntries("/mnt/ext0"))
     out.push_back(std::make_shared<FsSource>("Extended storage", "/mnt/ext0"));
+  // Always expose the mount namespace, even when the app sandbox
+  // cannot stat/opendir it. Browse() will report the exact access error.
+  out.push_back(std::make_shared<FsSource>("Mount points (/mnt)", "/mnt"));
+  // Also expose the optical-disc mount directly for quick testing.
+  out.push_back(std::make_shared<FsSource>("Blu-ray disc (/mnt/disc)", "/mnt/disc"));
   if (IsDirectory("/data"))
     out.push_back(std::make_shared<FsSource>("Internal storage", "/data"));
 #else
@@ -317,7 +322,9 @@ bool FsProvider::Discover(std::vector<SourcePtr>& out, std::string&) {
       out.push_back(std::make_shared<FsSource>("Home folder", home));
   }
 #endif
+#if !defined(__ORBIS__)
   out.push_back(std::make_shared<FsSource>("Entire filesystem", "/"));
+#endif
   return true;
 }
 
