@@ -43,7 +43,6 @@ set(JTPLAY_PLUGIN_HOST_SOURCES
 
 add_executable(jtplay
     src/main.cpp
-    src/platform/ps4_sandbox.cpp
     src/app.cpp
     src/app_browse.cpp
     src/app_home.cpp
